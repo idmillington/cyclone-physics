@@ -7,7 +7,7 @@
    provided without guarantee or warrantee expressed or  implied. This
    program is -not- in the public domain. */
 
-#if defined(WIN32)
+#if defined(_WIN32) || defined(WIN32)
 #include <windows.h>
 #pragma warning (disable:4244)        /* disable bogus conversion warnings */
 #endif
@@ -22,7 +22,7 @@
 #endif
 
 /* define APIENTRY and CALLBACK to null string if we aren't on Win32 */
-#if !defined(WIN32)
+#if !defined(WIN32) && !defined(_WIN32)
 #define APIENTRY
 #define CALLBACK
 #endif
